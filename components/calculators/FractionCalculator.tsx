@@ -1,5 +1,6 @@
 "use client";
 
+import { parseNumber } from "@/lib/format";
 import { useMemo, useState } from "react";
 import clsx from "clsx";
 import {
@@ -16,6 +17,12 @@ import { Field, NumberField, ResultPanel } from "./fields";
 type Op = "+" | "−" | "×" | "÷";
 const ops: Op[] = ["+", "−", "×", "÷"];
 
+/** Whole numbers only: "1.5" is not a numerator. */
+function parseWhole(text: string): number {
+  const value = parseNumber(text);
+  return value !== null && Number.isInteger(value) ? value : NaN;
+}
+
 export function FractionCalculator() {
   const [n1, setN1] = useState("1");
   const [d1, setD1] = useState("2");
@@ -24,8 +31,8 @@ export function FractionCalculator() {
   const [op, setOp] = useState<Op>("+");
 
   const result = useMemo(() => {
-    const a = { numerator: parseInt(n1, 10), denominator: parseInt(d1, 10) };
-    const b = { numerator: parseInt(n2, 10), denominator: parseInt(d2, 10) };
+    const a = { numerator: parseWhole(n1), denominator: parseWhole(d1) };
+    const b = { numerator: parseWhole(n2), denominator: parseWhole(d2) };
 
     if ([a.numerator, a.denominator, b.numerator, b.denominator].some(Number.isNaN)) {
       return { error: "Enter whole numbers for each numerator and denominator" };
@@ -52,7 +59,7 @@ export function FractionCalculator() {
 
       return {
         value: formatFraction(raw),
-        helper: `Decimal: ${fractionToDecimal(raw).toPrecision(6).replace(/\.?0+$/, "")}${
+        helper: `Decimal: ${Number(fractionToDecimal(raw).toPrecision(6))}${
           mixedLabel ? ` · Mixed number: ${mixedLabel}` : ""
         }`,
       };

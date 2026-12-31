@@ -37,7 +37,7 @@ export function CalculatorShell({
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-crimson-400">
               {meta.category}
             </p>
-            <h1 className="font-serif text-2xl text-cloud-100 sm:text-3xl">
+            <h1 className="font-semibold text-2xl text-cloud-100 sm:text-3xl">
               {meta.title}
             </h1>
           </div>

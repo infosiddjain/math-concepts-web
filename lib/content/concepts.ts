@@ -68,7 +68,7 @@ export const concepts: Concept[] = [
       },
     ],
     worked: {
-      problem: "You invest $2,000 at a 6% annual rate, compounded monthly. What is it worth after 10 years?",
+      problem: "You invest ₹2,000 at a 6% annual rate, compounded monthly. What is it worth after 10 years?",
       steps: [
         "Identify the variables: P = 2000, r = 0.06, n = 12, t = 10.",
         "Compute the monthly rate: r/n = 0.06 / 12 = 0.005.",
@@ -76,7 +76,7 @@ export const concepts: Concept[] = [
         "Apply the formula: A = 2000 × (1.005)^120.",
         "(1.005)^120 ≈ 1.8194, so A ≈ 2000 × 1.8194.",
       ],
-      answer: "≈ $3,638.80 after 10 years — roughly $1,638.80 in interest on a $2,000 investment.",
+      answer: "≈ ₹3,638.80 after 10 years — roughly ₹1,638.80 in interest on a ₹2,000 investment.",
     },
     mistakes: [
       "Plugging in the rate as a whole number — 6% must go in as 0.06, not 6.",
@@ -85,10 +85,10 @@ export const concepts: Concept[] = [
     ],
     practice: [
       {
-        question: "You invest $1,000 at 10% a year, compounded annually. What is it worth after 2 years?",
-        options: ["$1,100", "$1,200", "$1,210", "$1,221"],
+        question: "You invest ₹1,000 at 10% a year, compounded annually. What is it worth after 2 years?",
+        options: ["₹1,100", "₹1,200", "₹1,210", "₹1,221"],
         answer: 2,
-        explanation: "1,000 × 1.10 × 1.10 = 1,210. The second year earns interest on $1,100, not on the original $1,000.",
+        explanation: "1,000 × 1.10 × 1.10 = 1,210. The second year earns interest on ₹1,100, not on the original ₹1,000.",
       },
       {
         question: "Using the Rule of 72, roughly how long does money take to double at 8% a year?",
@@ -103,10 +103,10 @@ export const concepts: Concept[] = [
         explanation: "Quarterly means n = 4, so r/n = 0.06 ÷ 4 = 0.015 and nt = 4 × 5 = 20 periods.",
       },
       {
-        question: "$1,000 earns 5% a year for 10 years. About how much more does annual compounding earn than simple interest?",
-        options: ["Nothing — they match", "About $63", "About $500", "About $129"],
+        question: "₹1,000 earns 5% a year for 10 years. About how much more does annual compounding earn than simple interest?",
+        options: ["Nothing — they match", "About ₹63", "About ₹500", "About ₹129"],
         answer: 3,
-        explanation: "Simple interest gives 1,000 + 10 × 50 = $1,500. Compounding gives 1,000 × 1.05^10 ≈ $1,628.89 — about $129 more.",
+        explanation: "Simple interest gives 1,000 + 10 × 50 = ₹1,500. Compounding gives 1,000 × 1.05^10 ≈ ₹1,628.89 — about ₹129 more.",
       },
     ],
   },
@@ -141,13 +141,13 @@ export const concepts: Concept[] = [
       },
     ],
     worked: {
-      problem: "A jacket costs $85. It's on sale for 20% off, then you have a coupon for an extra 10% off the sale price. What do you pay?",
+      problem: "A jacket costs ₹850. It's on sale for 20% off, then you have a coupon for an extra 10% off the sale price. What do you pay?",
       steps: [
-        "Apply the first discount: 85 × (1 − 0.20) = 85 × 0.80 = 68.",
-        "Apply the second discount to the new price: 68 × (1 − 0.10) = 68 × 0.90 = 61.20.",
-        "Compare to a naive 30% off: 85 × 0.70 = 59.50 — notice it's cheaper than stacking, which is why order and method matter.",
+        "Apply the first discount: 850 × (1 − 0.20) = 850 × 0.80 = 680.",
+        "Apply the second discount to the new price: 680 × (1 − 0.10) = 680 × 0.90 = 612.",
+        "Compare to a single 30% off: 850 × 0.70 = 595. Two discounts in a row take off less than their sum.",
       ],
-      answer: "You pay $61.20 — an effective discount of 28%, not 30%.",
+      answer: "You pay ₹612 — an effective discount of 28%, not 30%.",
     },
     mistakes: [
       "Adding stacked percentages — 20% off then 10% off is 28% off, not 30%.",
@@ -156,10 +156,10 @@ export const concepts: Concept[] = [
     ],
     practice: [
       {
-        question: "What is a 15% tip on a $48 bill?",
-        options: ["$6.40", "$7.20", "$7.50", "$8.20"],
+        question: "What is a 15% tip on a ₹480 bill?",
+        options: ["₹64", "₹72", "₹75", "₹82"],
         answer: 1,
-        explanation: "48 × 0.15 = 7.20.",
+        explanation: "480 × 0.15 = 72.",
       },
       {
         question: "18 is what percent of 72?",
@@ -168,10 +168,10 @@ export const concepts: Concept[] = [
         explanation: "18 ÷ 72 = 0.25, and 0.25 × 100 = 25%.",
       },
       {
-        question: "A price rises from $40 to $50. What is the percent increase?",
+        question: "A price rises from ₹40 to ₹50. What is the percent increase?",
         options: ["10%", "20%", "80%", "25%"],
         answer: 3,
-        explanation: "The change is $10 and the original price is $40: 10 ÷ 40 = 0.25 = 25%.",
+        explanation: "The change is ₹10 and the original price is ₹40: 10 ÷ 40 = 0.25 = 25%.",
       },
       {
         question: "A share price falls 50%, then rises 50%. Where does it end up?",
@@ -244,10 +244,10 @@ export const concepts: Concept[] = [
         explanation: "2 + 3 = 5 parts in total, so each part is 15 ÷ 5 = 3 litres. Blue is 2 parts = 6 litres.",
       },
       {
-        question: "5 pencils cost $2. At the same rate, what do 20 pencils cost?",
-        options: ["$4", "$10", "$6", "$8"],
+        question: "5 pencils cost ₹20. At the same rate, what do 20 pencils cost?",
+        options: ["₹40", "₹100", "₹60", "₹80"],
         answer: 3,
-        explanation: "20 pencils is 4 times as many, so the cost is 4 × $2 = $8.",
+        explanation: "20 pencils is 4 times as many, so the cost is 4 × ₹20 = ₹80.",
       },
     ],
   },
@@ -487,14 +487,14 @@ export const concepts: Concept[] = [
       },
     ],
     worked: {
-      problem: "Five employees earn $30k, $32k, $35k, $38k, and $165k. What are the mean and median salaries, and which describes a typical employee?",
+      problem: "Five employees earn ₹30k, ₹32k, ₹35k, ₹38k, and ₹165k. What are the mean and median salaries, and which describes a typical employee?",
       steps: [
         "Add the salaries: 30 + 32 + 35 + 38 + 165 = 300.",
-        "Divide by the count for the mean: 300 ÷ 5 = 60, so the mean is $60k.",
-        "The list is already sorted, so the median is the third value: $35k.",
-        "Four of the five people earn well below $60k — the single $165k salary pulls the mean up.",
+        "Divide by the count for the mean: 300 ÷ 5 = 60, so the mean is ₹60k.",
+        "The list is already sorted, so the median is the third value: ₹35k.",
+        "Four of the five people earn well below ₹60k — the single ₹165k salary pulls the mean up.",
       ],
-      answer: "Mean $60k, median $35k — the median is the better picture of a typical salary here.",
+      answer: "Mean ₹60k, median ₹35k — the median is the better picture of a typical salary here.",
     },
     mistakes: [
       "Finding the median without sorting the list first.",
@@ -552,7 +552,7 @@ export const concepts: Concept[] = [
       {
         heading: "Everything 'per one'",
         body: [
-          "A unit rate tells you how much of something matches exactly one unit of something else: 60 km per 1 hour, $0.84 per 100 grams, 30 words per minute. To find it, divide the total by the quantity.",
+          "A unit rate tells you how much of something matches exactly one unit of something else: 60 km per 1 hour, ₹84 per 100 grams, 30 words per minute. To find it, divide the total by the quantity.",
           "Speed is the most familiar unit rate. Knowing any two of distance, speed, and time gives you the third — just keep the units consistent, so minutes are converted to hours before you multiply by km/h.",
         ],
       },
@@ -565,13 +565,13 @@ export const concepts: Concept[] = [
       },
     ],
     worked: {
-      problem: "Coffee comes as 500 g for $4.50 or 750 g for $6.30. Which is the better value?",
+      problem: "Coffee comes as 500 g for ₹450 or 750 g for ₹630. Which is the better value?",
       steps: [
-        "Find the price per 100 g of the small pack: 4.50 ÷ 5 = $0.90.",
-        "Find the price per 100 g of the large pack: 6.30 ÷ 7.5 = $0.84.",
-        "Compare the unit prices: $0.84 is less than $0.90.",
+        "Find the price per 100 g of the small pack: 450 ÷ 5 = ₹90.",
+        "Find the price per 100 g of the large pack: 630 ÷ 7.5 = ₹84.",
+        "Compare the unit prices: ₹84 is less than ₹90.",
       ],
-      answer: "The 750 g pack is better value at $0.84 per 100 g, saving 6 cents on every 100 g.",
+      answer: "The 750 g pack is better value at ₹84 per 100 g, saving ₹6 on every 100 g.",
     },
     mistakes: [
       "Mixing units — multiplying km/h by a time given in minutes.",
@@ -586,10 +586,10 @@ export const concepts: Concept[] = [
         explanation: "Speed = distance ÷ time = 150 ÷ 2.5 = 60 km/h.",
       },
       {
-        question: "12 eggs cost $3.60 and 18 eggs cost $5.04. Which pack is cheaper per egg?",
-        options: ["The 18-pack, at $0.28 each", "The 12-pack, at $0.30 each", "They cost the same per egg", "The 12-pack, at $0.28 each"],
+        question: "12 eggs cost ₹90 and 18 eggs cost ₹126. Which pack is cheaper per egg?",
+        options: ["The 18-pack, at ₹7 each", "The 12-pack, at ₹7.50 each", "They cost the same per egg", "The 12-pack, at ₹7 each"],
         answer: 0,
-        explanation: "3.60 ÷ 12 = $0.30 per egg, and 5.04 ÷ 18 = $0.28 per egg, so the 18-pack is cheaper.",
+        explanation: "90 ÷ 12 = ₹7.50 per egg, and 126 ÷ 18 = ₹7 per egg, so the 18-pack is cheaper.",
       },
       {
         question: "How long does it take to travel 45 km at 60 km/h?",
@@ -706,12 +706,12 @@ export const concepts: Concept[] = [
       },
     ],
     worked: {
-      problem: "A taxi charges a $3 base fare plus $2 per kilometre. Your fare was $17. How far did you travel?",
+      problem: "A taxi charges a ₹30 base fare plus ₹20 per kilometre. Your fare was ₹170. How far did you travel?",
       steps: [
-        "Write the equation with x as the distance in km: 3 + 2x = 17.",
-        "Subtract 3 from both sides: 2x = 14.",
-        "Divide both sides by 2: x = 7.",
-        "Check: 3 + 2 × 7 = 17. ✓",
+        "Write the equation with x as the distance in km: 30 + 20x = 170.",
+        "Subtract 30 from both sides: 20x = 140.",
+        "Divide both sides by 20: x = 7.",
+        "Check: 30 + 20 × 7 = 170.",
       ],
       answer: "You travelled 7 kilometres.",
     },
@@ -740,10 +740,10 @@ export const concepts: Concept[] = [
         explanation: "In y = mx + b the slope is m, the number multiplying x — here, 4. The −7 is where the line crosses the y-axis.",
       },
       {
-        question: "A gym charges a $25 joining fee plus $15 a month. You have paid $115 in total. How many months is that?",
+        question: "A gym charges a ₹250 joining fee plus ₹150 a month. You have paid ₹1,150 in total. How many months is that?",
         options: ["5 months", "7 months", "9 months", "6 months"],
         answer: 3,
-        explanation: "25 + 15x = 115, so 15x = 90 and x = 6 months.",
+        explanation: "250 + 150x = 1,150, so 150x = 900 and x = 6 months.",
       },
     ],
   },

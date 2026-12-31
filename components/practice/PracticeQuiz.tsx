@@ -62,7 +62,7 @@ export function PracticeQuiz({
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-crimson-500 text-on-accent">
           <Icon name="trophy" className="h-7 w-7" />
         </span>
-        <p className="mt-5 font-serif text-4xl text-cloud-100">
+        <p className="mt-5 font-semibold text-4xl text-cloud-100">
           {score} <span className="text-steel-400">/ {total}</span>
         </p>
         <p className="mt-3 text-sm leading-relaxed text-steel-400 sm:text-base">
@@ -98,7 +98,7 @@ export function PracticeQuiz({
         />
       </div>
 
-      <p className="mt-6 font-serif text-xl leading-snug text-cloud-100">
+      <p className="mt-6 font-semibold text-xl leading-snug text-cloud-100">
         {question.question}
       </p>
 

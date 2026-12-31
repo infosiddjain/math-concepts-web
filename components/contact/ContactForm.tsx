@@ -56,7 +56,7 @@ export function ContactForm() {
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-crimson-500 text-on-accent">
           <Icon name="check" className="h-7 w-7" />
         </span>
-        <h3 className="mt-5 font-serif text-2xl text-cloud-100">Message sent</h3>
+        <h3 className="mt-5 font-semibold text-2xl text-cloud-100">Message sent</h3>
         <p className="mt-3 text-sm leading-relaxed text-steel-400 sm:text-base">
           Thanks for getting in touch. We read every message and will reply to the email
           address you gave us.
@@ -76,7 +76,7 @@ export function ContactForm() {
       controlClasses,
       errorFor(field)
         ? "border-crimson-500"
-        : "border-ink-600 focus:border-crimson-500/60"
+        : "border-steel-400/75 focus:border-crimson-500"
     ),
   });
 

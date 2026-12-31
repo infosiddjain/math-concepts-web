@@ -62,7 +62,7 @@ export default async function ConceptPage({
             <span className="text-steel-500">{concept.level}</span>
             <span className="text-steel-500">{concept.readTime} read</span>
           </div>
-          <h1 className="mt-3 font-serif text-3xl leading-tight text-balance text-cloud-100 sm:text-4xl">
+          <h1 className="mt-3 font-semibold text-3xl leading-tight text-balance text-cloud-100 sm:text-4xl">
             {concept.title}
           </h1>
           <p className="mt-4 text-base leading-relaxed text-steel-400">
@@ -74,7 +74,7 @@ export default async function ConceptPage({
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-crimson-400">
             Key idea
           </p>
-          <p className="mt-2 font-serif text-lg leading-snug text-cloud-100">
+          <p className="mt-2 font-semibold text-lg leading-snug text-cloud-100">
             {concept.keyIdea}
           </p>
         </Reveal>
@@ -83,7 +83,7 @@ export default async function ConceptPage({
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-crimson-400">
             Formula
           </p>
-          <p className="mt-3 overflow-x-auto font-mono text-lg text-cloud-100 sm:text-xl">
+          <p className="mt-3 overflow-x-auto tabular-nums text-lg text-cloud-100 sm:text-xl">
             {concept.formula.expression}
           </p>
           <p className="mt-3 text-sm leading-relaxed text-steel-400">{concept.formula.note}</p>
@@ -92,7 +92,7 @@ export default async function ConceptPage({
         <div className="mt-10 space-y-10">
           {concept.sections.map((section, i) => (
             <Reveal key={section.heading} delay={0.05 + i * 0.05}>
-              <h2 className="font-serif text-xl text-cloud-100">{section.heading}</h2>
+              <h2 className="font-semibold text-xl text-cloud-100">{section.heading}</h2>
               <div className="mt-3 space-y-4">
                 {section.body.map((paragraph, j) => (
                   <p key={j} className="text-sm leading-relaxed text-steel-400 sm:text-base">
@@ -108,7 +108,7 @@ export default async function ConceptPage({
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-crimson-400">
             Worked example
           </p>
-          <p className="mt-3 font-serif text-lg leading-snug text-cloud-100">
+          <p className="mt-3 font-semibold text-lg leading-snug text-cloud-100">
             {concept.worked.problem}
           </p>
           <ol className="mt-5 space-y-3">
@@ -121,13 +121,13 @@ export default async function ConceptPage({
               </li>
             ))}
           </ol>
-          <p className="mt-6 border-t border-ink-700 pt-5 font-serif text-xl text-cloud-100">
+          <p className="mt-6 border-t border-ink-700 pt-5 font-semibold text-xl text-cloud-100">
             {concept.worked.answer}
           </p>
         </Reveal>
 
         <Reveal delay={0.15} className="mt-10">
-          <h2 className="flex items-center gap-2 font-serif text-xl text-cloud-100">
+          <h2 className="flex items-center gap-2 font-semibold text-xl text-cloud-100">
             <Icon name="warning" className="h-5 w-5 text-crimson-400" />
             Common mistakes
           </h2>
@@ -148,7 +148,7 @@ export default async function ConceptPage({
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-crimson-400">
             Practice
           </p>
-          <h2 className="mt-2 font-serif text-2xl text-cloud-100">Now try it yourself</h2>
+          <h2 className="mt-2 font-semibold text-2xl text-cloud-100">Now try it yourself</h2>
           <p className="mt-2 mb-6 text-sm leading-relaxed text-steel-400 sm:text-base">
             {concept.practice.length} quick questions, each with an explanation.
           </p>
@@ -161,7 +161,7 @@ export default async function ConceptPage({
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-crimson-400">
                 Try it yourself
               </p>
-              <p className="mt-1 font-serif text-lg text-cloud-100">
+              <p className="mt-1 font-semibold text-lg text-cloud-100">
                 Use the {relatedCalc.title} to run your own numbers
               </p>
             </div>

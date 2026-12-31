@@ -63,10 +63,20 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <a
+                  href={site.moreApps}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-steel-400 transition-colors hover:text-crimson-400"
+                >
+                  More apps
+                </a>
+              </li>
             </ul>
             <a
               href={`mailto:${site.email}`}
-              className="mt-4 inline-flex items-center gap-2 text-sm text-steel-400 transition-colors hover:text-crimson-400"
+              className="mt-4 inline-flex items-center gap-2 text-sm break-all text-steel-400 transition-colors hover:text-crimson-400"
             >
               <Icon name="mail" className="h-4 w-4" />
               {site.email}
@@ -76,19 +86,19 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-ink-700 pt-8 sm:flex-row">
           <p className="text-xs text-steel-500">
-            © {new Date().getFullYear()} {site.name}. Crafted by{" "}
+            © {new Date().getFullYear()} {site.name}. Developed by{" "}
             <a
-              href="https://portfolio-five-brown-mafnjkhjpf.vercel.app/"
+              href={site.portfolio}
               target="_blank"
               rel="noopener noreferrer"
               className="text-steel-400 transition-colors hover:text-crimson-400"
             >
-              {site.creator}
+              {site.developer}
             </a>
             .
           </p>
           <p className="text-xs text-steel-500">
-            Built for learning and everyday calculation — not a substitute for professional financial, engineering, or medical advice.
+            For learning and everyday decisions. Check financial, engineering or medical ones with a professional.
           </p>
         </div>
       </Container>

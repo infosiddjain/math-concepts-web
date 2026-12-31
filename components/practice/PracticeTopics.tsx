@@ -33,7 +33,7 @@ export function PracticeTopics({ topics }: { topics: PracticeTopic[] }) {
                 </span>
                 <span className="text-steel-500">{topic.level}</span>
               </div>
-              <h3 className="mt-4 flex-1 font-serif text-xl text-cloud-100">{topic.title}</h3>
+              <h3 className="mt-4 flex-1 font-semibold text-xl text-cloud-100">{topic.title}</h3>
               <div className="mt-5 h-1 overflow-hidden rounded-full bg-ink-700">
                 <div
                   className="h-full rounded-full bg-crimson-500"

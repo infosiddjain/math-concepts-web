@@ -64,6 +64,12 @@ export function ScientificCalculator() {
     setStartFresh(true);
   }
 
+  // The display can hold "Error" or a lone minus after deleting; both count as zero.
+  function currentValue() {
+    const value = parseFloat(display);
+    return Number.isNaN(value) ? 0 : value;
+  }
+
   function pressDigit(d: string) {
     setError(null);
     if (startFresh || display === "0" || display === "Error") {
@@ -77,7 +83,7 @@ export function ScientificCalculator() {
 
   function pressBinary(op: string) {
     setError(null);
-    const current = parseFloat(display);
+    const current = currentValue();
     if (pendingOp && accumulator !== null && !startFresh) {
       try {
         const result = applyBinary(pendingOp, accumulator, current);
@@ -85,6 +91,11 @@ export function ScientificCalculator() {
         setDisplay(formatResult(result));
       } catch (err) {
         setError(err instanceof Error ? err.message : "Error");
+        setDisplay("Error");
+        setAccumulator(null);
+        setPendingOp(null);
+        setStartFresh(true);
+        return;
       }
     } else {
       setAccumulator(current);
@@ -97,12 +108,13 @@ export function ScientificCalculator() {
     if (pendingOp === null || accumulator === null) return;
     setError(null);
     try {
-      const current = parseFloat(display);
+      const current = currentValue();
       const result = applyBinary(pendingOp, accumulator, current);
       safeSetDisplay(result);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Error");
       setDisplay("Error");
+      setStartFresh(true);
     }
     setPendingOp(null);
     setAccumulator(null);
@@ -110,7 +122,7 @@ export function ScientificCalculator() {
 
   function pressFunction(fn: string) {
     setError(null);
-    const current = parseFloat(display);
+    const current = currentValue();
     try {
       switch (fn) {
         case "sin":
@@ -167,7 +179,8 @@ export function ScientificCalculator() {
 
   function pressDel() {
     setError(null);
-    setDisplay((prev) => (prev.length > 1 ? prev.slice(0, -1) : "0"));
+    // A finished answer is cleared whole; only typed digits are removed one at a time.
+    setDisplay((prev) => (startFresh || prev.length < 2 ? "0" : prev.slice(0, -1)));
   }
 
   const functionKeys = [
@@ -198,12 +211,12 @@ export function ScientificCalculator() {
             ))}
           </div>
           {pendingOp ? (
-            <span className="font-mono text-xs text-steel-500">
+            <span className="tabular-nums text-xs text-steel-500">
               {formatResult(accumulator ?? 0)} {pendingOp}
             </span>
           ) : null}
         </div>
-        <p className="mt-3 min-h-12 break-all text-right font-serif text-3xl text-cloud-100 sm:text-4xl">
+        <p className="mt-3 min-h-12 break-all text-right font-semibold text-3xl text-cloud-100 sm:text-4xl">
           {display}
         </p>
         {error ? <p className="mt-2 text-right text-sm font-medium text-cloud-100">{error}</p> : null}

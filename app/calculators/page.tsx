@@ -18,7 +18,6 @@ export default function CalculatorsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Calculators"
         title="Every calculation, one refined toolset"
         description="Pick a tool below. Each calculator runs entirely in your browser — fast, accurate, and private."
       />
@@ -42,7 +41,7 @@ export default function CalculatorsPage() {
                         <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-ink-700 text-crimson-400">
                           <Icon name={calc.icon} className="h-5 w-5" />
                         </span>
-                        <h3 className="mt-5 font-serif text-lg text-cloud-100">
+                        <h3 className="mt-5 font-semibold text-lg text-cloud-100">
                           {calc.title}
                         </h3>
                         <p className="mt-2 flex-1 text-sm leading-relaxed text-steel-400">

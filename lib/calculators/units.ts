@@ -36,8 +36,8 @@ export const unitCategories: UnitCategory[] = [
       { id: "g", label: "Grams", toBase: 0.001 },
       { id: "kg", label: "Kilograms", toBase: 1 },
       { id: "t", label: "Metric Tons", toBase: 1000 },
-      { id: "oz", label: "Ounces", toBase: 0.0283495 },
-      { id: "lb", label: "Pounds", toBase: 0.453592 },
+      { id: "oz", label: "Ounces", toBase: 0.028349523125 },
+      { id: "lb", label: "Pounds", toBase: 0.45359237 },
     ],
   },
   {
@@ -47,11 +47,11 @@ export const unitCategories: UnitCategory[] = [
     units: [
       { id: "ml", label: "Milliliters", toBase: 0.001 },
       { id: "l", label: "Liters", toBase: 1 },
-      { id: "gal", label: "Gallons (US)", toBase: 3.78541 },
-      { id: "qt", label: "Quarts (US)", toBase: 0.946353 },
-      { id: "cup", label: "Cups (US)", toBase: 0.24 },
-      { id: "tbsp", label: "Tablespoons", toBase: 0.0147868 },
-      { id: "tsp", label: "Teaspoons", toBase: 0.00492892 },
+      { id: "gal", label: "Gallons (US)", toBase: 3.785411784 },
+      { id: "qt", label: "Quarts (US)", toBase: 0.946352946 },
+      { id: "cup", label: "Cups (US)", toBase: 0.2365882365 },
+      { id: "tbsp", label: "Tablespoons", toBase: 0.01478676478125 },
+      { id: "tsp", label: "Teaspoons", toBase: 0.00492892159375 },
     ],
   },
   {
@@ -61,8 +61,8 @@ export const unitCategories: UnitCategory[] = [
     units: [
       { id: "sqm", label: "Square Meters", toBase: 1 },
       { id: "sqkm", label: "Square Kilometers", toBase: 1_000_000 },
-      { id: "sqft", label: "Square Feet", toBase: 0.092903 },
-      { id: "acre", label: "Acres", toBase: 4046.86 },
+      { id: "sqft", label: "Square Feet", toBase: 0.09290304 },
+      { id: "acre", label: "Acres", toBase: 4046.8564224 },
       { id: "hectare", label: "Hectares", toBase: 10000 },
     ],
   },
@@ -72,9 +72,9 @@ export const unitCategories: UnitCategory[] = [
     baseLabel: "meters/second",
     units: [
       { id: "mps", label: "Meters/second", toBase: 1 },
-      { id: "kmh", label: "Kilometers/hour", toBase: 0.277778 },
+      { id: "kmh", label: "Kilometers/hour", toBase: 1 / 3.6 },
       { id: "mph", label: "Miles/hour", toBase: 0.44704 },
-      { id: "knot", label: "Knots", toBase: 0.514444 },
+      { id: "knot", label: "Knots", toBase: 1852 / 3600 },
     ],
   },
   {

@@ -1,5 +1,6 @@
 "use client";
 
+import { parseNumber } from "@/lib/format";
 import { useMemo, useState } from "react";
 import clsx from "clsx";
 import { simplifyRatio, solveProportion } from "@/lib/calculators/ratio";
@@ -19,9 +20,9 @@ export function RatioCalculator() {
   const [pd, setPd] = useState("");
 
   const simplifyResult = useMemo(() => {
-    const numA = parseFloat(a);
-    const numB = parseFloat(b);
-    if (Number.isNaN(numA) || Number.isNaN(numB)) return { error: "Enter valid numbers" };
+    const numA = parseNumber(a);
+    const numB = parseNumber(b);
+    if (numA === null || numB === null) return { error: "Enter valid numbers" };
     if (numA === 0 && numB === 0) return { error: "Both values cannot be zero" };
     const simplified = simplifyRatio(numA, numB);
     return {
@@ -31,9 +32,10 @@ export function RatioCalculator() {
   }, [a, b]);
 
   const solveResult = useMemo(() => {
-    const values = [pa, pb, pc, pd].map((v) => (v.trim() === "" ? null : parseFloat(v)));
-    const blanks = values.filter((v) => v === null).length;
-    const invalid = values.some((v) => v !== null && Number.isNaN(v));
+    const texts = [pa, pb, pc, pd];
+    const values = texts.map(parseNumber);
+    const blanks = texts.filter((v) => v.trim() === "").length;
+    const invalid = texts.some((v, i) => v.trim() !== "" && values[i] === null);
 
     if (invalid) return { error: "Enter valid numbers" };
     if (blanks !== 1) return { error: "Leave exactly one field blank to solve for it" };

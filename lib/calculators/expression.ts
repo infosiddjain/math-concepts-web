@@ -24,8 +24,11 @@ function tokenize(input: string): Token[] {
     if (/[0-9.]/.test(ch)) {
       let j = i;
       while (j < src.length && /[0-9.]/.test(src[j])) j++;
+      // Results can come back as 1e+21, so exponents must be readable too.
+      const exponent = /^e[+-]?\d+/.exec(src.slice(j));
+      if (exponent) j += exponent[0].length;
       const numStr = src.slice(i, j);
-      if ((numStr.match(/\./g) || []).length > 1) {
+      if ((numStr.match(/\./g) || []).length > 1 || !/\d/.test(numStr)) {
         throw new Error("Invalid number format");
       }
       tokens.push({ type: "number", value: numStr });
@@ -93,13 +96,13 @@ class Parser {
   }
 
   private parseTerm(): number {
-    let left = this.parsePower();
+    let left = this.parseUnary();
     while (
       this.peek().type === "op" &&
       (this.peek().value === "*" || this.peek().value === "/" || this.peek().value === "%")
     ) {
       const op = this.consume().value;
-      const right = this.parsePower();
+      const right = this.parseUnary();
       if (op === "*") left = left * right;
       else if (op === "/") {
         if (right === 0) throw new Error("Division by zero");
@@ -112,15 +115,16 @@ class Parser {
   }
 
   private parsePower(): number {
-    const base = this.parseUnary();
+    const base = this.parsePrimary();
     if (this.peek().type === "op" && this.peek().value === "^") {
       this.consume();
-      const exponent = this.parsePower();
+      const exponent = this.parseUnary();
       return Math.pow(base, exponent);
     }
     return base;
   }
 
+  // Binds looser than ^, so −2^2 is −(2^2) = −4, as written on paper.
   private parseUnary(): number {
     if (this.peek().type === "op" && this.peek().value === "-") {
       this.consume();
@@ -130,7 +134,7 @@ class Parser {
       this.consume();
       return this.parseUnary();
     }
-    return this.parsePrimary();
+    return this.parsePower();
   }
 
   private parsePrimary(): number {

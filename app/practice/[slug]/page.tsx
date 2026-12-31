@@ -45,7 +45,7 @@ export default async function PracticeQuizPage({
         </span>
         <span className="text-steel-500">{concept.category}</span>
       </div>
-      <h1 className="mt-3 font-serif text-3xl leading-tight text-balance text-cloud-100 sm:text-4xl">
+      <h1 className="mt-3 font-semibold text-3xl leading-tight text-balance text-cloud-100 sm:text-4xl">
         {concept.title}
       </h1>
       <p className="mt-4 text-base leading-relaxed text-steel-400">{concept.keyIdea}</p>

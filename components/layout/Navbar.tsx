@@ -35,10 +35,10 @@ export function Navbar() {
       <Container className="flex items-center justify-between py-4">
         <Logo />
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-7 lg:flex">
           {mainNav.map((item) => {
             const active =
-              item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+              pathname.startsWith(item.href);
             return (
               <Link
                 key={item.href}
@@ -54,17 +54,18 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden md:block">
-          <Button href="/calculators" variant="primary" className="px-5 py-2.5 text-xs">
-            Open Calculators
+        <div className="hidden lg:block">
+          <Button href="/today" variant="primary" className="px-5 py-2.5 text-xs">
+            Today&apos;s questions
           </Button>
         </div>
 
         <button
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-crimson-500/25 text-cloud-100 md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-crimson-500/25 text-cloud-100 lg:hidden"
         >
           <Icon name={open ? "close" : "menu"} className="h-5 w-5" />
         </button>
@@ -77,7 +78,7 @@ export function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="overflow-hidden border-b border-crimson-500/15 bg-ink-900 md:hidden"
+            className="overflow-hidden border-b border-crimson-500/15 bg-ink-900 lg:hidden"
           >
             <Container className="flex flex-col gap-1 py-4">
               {mainNav.map((item) => (

@@ -8,23 +8,31 @@ function fromRadians(value: number, mode: AngleMode): number {
   return mode === "deg" ? (value * 180) / Math.PI : value;
 }
 
+// sin(180°) comes out as 1.2e-16 in floating point; the true value is 0.
+function clean(value: number): number {
+  return Math.abs(value) < 1e-15 ? 0 : value;
+}
+
 export function sin(value: number, mode: AngleMode): number {
-  return Math.sin(toRadians(value, mode));
+  return clean(Math.sin(toRadians(value, mode)));
 }
 
 export function cos(value: number, mode: AngleMode): number {
-  return Math.cos(toRadians(value, mode));
+  return clean(Math.cos(toRadians(value, mode)));
 }
 
 export function tan(value: number, mode: AngleMode): number {
-  return Math.tan(toRadians(value, mode));
+  if (cos(value, mode) === 0) throw new Error("Tangent is undefined at this angle");
+  return clean(Math.tan(toRadians(value, mode)));
 }
 
 export function asin(value: number, mode: AngleMode): number {
+  if (value < -1 || value > 1) throw new Error("Enter a value from −1 to 1");
   return fromRadians(Math.asin(value), mode);
 }
 
 export function acos(value: number, mode: AngleMode): number {
+  if (value < -1 || value > 1) throw new Error("Enter a value from −1 to 1");
   return fromRadians(Math.acos(value), mode);
 }
 
@@ -68,8 +76,4 @@ export function factorial(value: number): number {
 export function reciprocal(value: number): number {
   if (value === 0) throw new Error("Reciprocal undefined for zero");
   return 1 / value;
-}
-
-export function percentOf(value: number): number {
-  return value / 100;
 }

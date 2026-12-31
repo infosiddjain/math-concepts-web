@@ -37,6 +37,9 @@ export function BasicCalculator() {
   const [expression, setExpression] = useState("");
   const [error, setError] = useState<string | null>(null);
 
+  // After =, a digit starts a new sum while an operator carries on from the answer.
+  const [showingAnswer, setShowingAnswer] = useState(false);
+
   const preview = useMemo(() => {
     if (!expression.trim()) return null;
     try {
@@ -49,6 +52,7 @@ export function BasicCalculator() {
 
   function press(value: string) {
     setError(null);
+    setShowingAnswer(false);
     if (value === "AC") {
       setExpression("");
       return;
@@ -57,7 +61,8 @@ export function BasicCalculator() {
       setExpression((prev) => prev.slice(0, -1));
       return;
     }
-    setExpression((prev) => prev + value);
+    const startsNew = showingAnswer && /[\d.(]/.test(value);
+    setExpression((prev) => (startsNew ? value : prev + value));
   }
 
   function equals() {
@@ -65,6 +70,7 @@ export function BasicCalculator() {
     try {
       const result = evaluateExpression(expression);
       setExpression(formatResult(result));
+      setShowingAnswer(true);
       setError(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Invalid expression");
@@ -74,10 +80,10 @@ export function BasicCalculator() {
   return (
     <div className="mx-auto max-w-md">
       <div className="rounded-2xl card-surface p-5">
-        <p className="h-5 truncate text-right font-mono text-sm text-steel-500">
+        <p className="h-5 truncate text-right tabular-nums text-sm text-steel-500">
           {preview && preview !== expression ? `= ${preview}` : " "}
         </p>
-        <p className="mt-1 min-h-12 break-all text-right font-serif text-3xl text-cloud-100 sm:text-4xl">
+        <p className="mt-1 min-h-12 break-all text-right font-semibold text-3xl text-cloud-100 sm:text-4xl">
           {expression || "0"}
         </p>
         {error ? <p className="mt-2 text-right text-sm font-medium text-cloud-100">{error}</p> : null}

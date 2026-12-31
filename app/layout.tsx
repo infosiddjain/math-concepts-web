@@ -1,29 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Lexend } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { site } from "@/lib/site";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+// latin-ext carries the rupee sign.
+const lexend = Lexend({
+  variable: "--font-lexend",
+  subsets: ["latin", "latin-ext"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Premium Calculators & Real-World Math`,
-    template: `%s — ${site.name}`,
+    default: `${site.name}: everyday math, made clear`,
+    template: `%s | ${site.name}`,
   },
   description: site.description,
   keywords: [
+    "price per kg calculator",
+    "which pack is cheaper",
+    "daily math questions",
     "math calculator",
     "scientific calculator",
     "percentage calculator",
@@ -34,7 +32,7 @@ export const metadata: Metadata = {
     "real world math",
   ],
   openGraph: {
-    title: `${site.name} — Premium Calculators & Real-World Math`,
+    title: `${site.name}: everyday math, made clear`,
     description: site.description,
     url: site.url,
     siteName: site.name,
@@ -43,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Premium Calculators & Real-World Math`,
+    title: `${site.name}: everyday math, made clear`,
     description: site.description,
     images: ["/og/mark-1200.png"],
   },
@@ -57,7 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${inter.variable} h-full antialiased`}
+      className={`${lexend.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-ink-900 text-cloud-100">
         <Navbar />

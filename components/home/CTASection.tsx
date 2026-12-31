@@ -17,16 +17,16 @@ export function CTASection() {
               }}
             />
             <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink-700 text-crimson-400">
-              <Icon name="infinity" className="h-6 w-6" />
+              <Icon name="calendar" className="h-6 w-6" />
             </span>
-            <h2 className="relative mt-6 font-serif text-3xl text-balance text-cloud-100 sm:text-4xl">
-              Bring precision to every calculation you make
+            <h2 className="relative mt-6 font-semibold text-3xl text-balance text-cloud-100 sm:text-4xl">
+              Three questions a day, two minutes
             </h2>
             <p className="relative mx-auto mt-4 max-w-lg text-sm leading-relaxed text-steel-400 sm:text-base">
-              Free to use, no sign-up required. Start with a calculator, or start with a concept — either way, you&apos;ll understand the math better than before.
+              Real situations, new every morning, each one explained. No sign-up needed.
             </p>
             <div className="relative mt-8 flex flex-wrap items-center justify-center gap-4">
-              <Button href="/calculators">Open Calculators</Button>
+              <Button href="/today">Start today&apos;s questions</Button>
               <Button href="/about" variant="secondary">
                 About Math Concepts
               </Button>

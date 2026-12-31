@@ -1,5 +1,6 @@
 "use client";
 
+import { parseNumber } from "@/lib/format";
 import { useMemo, useState } from "react";
 import {
   unitCategories,
@@ -34,8 +35,8 @@ export function UnitConverter() {
   }
 
   const result = useMemo(() => {
-    const num = parseFloat(value);
-    if (Number.isNaN(num)) return { error: "Enter a valid number" };
+    const num = parseNumber(value);
+    if (num === null) return { error: "Enter a valid number" };
     try {
       const converted = isTemperature
         ? convertTemperature(fromUnit, toUnit, num)

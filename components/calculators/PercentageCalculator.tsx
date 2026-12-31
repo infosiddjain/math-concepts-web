@@ -1,5 +1,6 @@
 "use client";
 
+import { parseNumber } from "@/lib/format";
 import { useMemo, useState } from "react";
 import clsx from "clsx";
 import {
@@ -27,9 +28,9 @@ export function PercentageCalculator() {
   const [adjustDirection, setAdjustDirection] = useState<"increase" | "decrease">("increase");
 
   const result = useMemo(() => {
-    const numA = parseFloat(a);
-    const numB = parseFloat(b);
-    if (Number.isNaN(numA) || Number.isNaN(numB)) {
+    const numA = parseNumber(a);
+    const numB = parseNumber(b);
+    if (numA === null || numB === null) {
       return { error: "Enter valid numbers in both fields" };
     }
     try {

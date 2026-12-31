@@ -20,7 +20,7 @@ export function Logo({
       <span className="rounded-xl bg-[#0D5C63] p-1.5 ring-1 ring-steel-400/30 transition-shadow group-hover:ring-crimson-500/60">
         <LogoMark animated className={markClassName} />
       </span>
-      <span className="font-serif text-lg tracking-wide text-cloud-100">
+      <span className="font-semibold text-lg tracking-wide text-cloud-100">
         Math <span className="crimson-gradient-text">Concepts</span>
       </span>
     </Link>

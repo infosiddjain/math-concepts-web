@@ -38,7 +38,7 @@ export function CalculatorsShowcase() {
                     {calc.category}
                   </span>
                 </div>
-                <h3 className="mt-5 font-serif text-lg text-cloud-100">
+                <h3 className="mt-5 font-semibold text-lg text-cloud-100">
                   {calc.title}
                 </h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-steel-400">

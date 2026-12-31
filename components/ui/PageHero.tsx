@@ -3,12 +3,10 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function PageHero({
-  eyebrow,
   title,
   description,
   children,
 }: {
-  eyebrow: string;
   title: ReactNode;
   description?: string;
   children?: ReactNode;
@@ -24,10 +22,7 @@ export function PageHero({
       />
       <Container className="relative py-16 sm:py-20">
         <Reveal className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-crimson-400">
-            {eyebrow}
-          </p>
-          <h1 className="mt-3 font-serif text-3xl leading-tight text-balance text-cloud-100 sm:text-5xl">
+          <h1 className="font-semibold text-3xl leading-tight text-balance text-cloud-100 sm:text-5xl">
             {title}
           </h1>
           {description ? (

@@ -13,17 +13,15 @@ export const metadata: Metadata = {
 
 const details = [
   { icon: "mail", label: "Email", value: site.email, href: `mailto:${site.email}` },
-  { icon: "phone", label: "Response time", value: "Within 1–2 business days" },
-  { icon: "pin", label: "Availability", value: "Web & mobile, worldwide" },
+  { icon: "clock", label: "Response time", value: "Usually within two working days" },
 ];
 
 export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contact"
-        title="We'd love to hear from you"
-        description="Questions about a calculation, feedback on the app, or a calculator you wish existed — send it over."
+        title="Contact us"
+        description="Found a mistake, or want a new problem type? Tell us."
       />
 
       <section className="py-20">
@@ -45,7 +43,7 @@ export default function ContactPage() {
                     {detail.href ? (
                       <a
                         href={detail.href}
-                        className="mt-1 block text-cloud-100 transition-colors hover:text-crimson-400"
+                        className="mt-1 block break-all text-cloud-100 transition-colors hover:text-crimson-400"
                       >
                         {detail.value}
                       </a>

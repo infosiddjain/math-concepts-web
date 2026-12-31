@@ -16,7 +16,6 @@ export default function LearnPage() {
   return (
     <>
       <PageHero
-        eyebrow="Learn"
         title="Math concepts, tied to real problems"
         description="Short, plain-language reads that connect a formula to a real decision — then a few practice questions to make it stick."
       />
@@ -36,7 +35,7 @@ export default function LearnPage() {
                     </span>
                     <span className="text-steel-500">{concept.readTime} read</span>
                   </div>
-                  <h3 className="mt-4 font-serif text-xl text-cloud-100">
+                  <h3 className="mt-4 font-semibold text-xl text-cloud-100">
                     {concept.title}
                   </h3>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-steel-400">

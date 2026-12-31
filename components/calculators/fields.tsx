@@ -14,7 +14,7 @@ export function Field({
 }) {
   return (
     <label className={clsx("block", className)}>
-      <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-steel-400">
+      <span className="mb-2 block text-sm font-medium text-cloud-100">
         {label}
       </span>
       {children}
@@ -23,7 +23,7 @@ export function Field({
 }
 
 const controlClasses =
-  "w-full rounded-xl border border-ink-600 bg-ink-900/70 px-4 py-3 text-base text-cloud-100 outline-none transition-colors placeholder:text-steel-500 focus:border-crimson-500/60";
+  "w-full rounded-xl border border-steel-400/75 bg-ink-900 px-4 py-3 text-base text-cloud-100 outline-none transition-colors placeholder:text-steel-500 focus:border-crimson-500";
 
 export function NumberField({
   value,
@@ -43,7 +43,7 @@ export function NumberField({
       value={value}
       placeholder={placeholder}
       onChange={(e) => onChange(e.target.value)}
-      className={clsx(controlClasses, "font-mono", className)}
+      className={clsx(controlClasses, "tabular-nums", className)}
     />
   );
 }
@@ -117,7 +117,7 @@ export function ResultPanel({
       {error ? (
         <p className="mt-2 text-sm font-medium text-cloud-100">{error}</p>
       ) : (
-        <p className="mt-2 break-all font-serif text-3xl text-cloud-100 sm:text-4xl">
+        <p className="mt-2 break-all font-semibold text-3xl text-cloud-100 sm:text-4xl">
           {value ?? "—"}
         </p>
       )}

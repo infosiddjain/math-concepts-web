@@ -22,7 +22,6 @@ export default function PracticePage() {
   return (
     <>
       <PageHero
-        eyebrow="Practice"
         title="Check that it actually stuck"
         description={`${practiceQuestionCount} questions across ${concepts.length} concepts. Every answer comes with an explanation, and your best score is saved on this device.`}
       />

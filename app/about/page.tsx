@@ -15,7 +15,7 @@ const values = [
   {
     icon: "target",
     title: "Accuracy first",
-    body: "Every formula is implemented carefully and covered by real test cases — a calculator you can trust with numbers that matter.",
+    body: "The math behind every calculator and problem is checked by automated tests.",
   },
   {
     icon: "bulb",
@@ -38,15 +38,14 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About"
         title="Math, made precise and worth understanding"
-        description="Math Concepts started from a simple frustration: calculator apps are either cluttered with ads or too basic to be useful, and almost none of them explain the 'why' behind the answer."
+        description="Math Concepts started from a simple frustration: most calculators stop at the answer. We show how it was reached, so next time you can work it out yourself."
       />
 
       <section className="py-20">
         <Container className="max-w-3xl">
           <Reveal>
-            <h2 className="font-serif text-2xl text-cloud-100">Our approach</h2>
+            <h2 className="font-semibold text-2xl text-cloud-100">Our approach</h2>
             <p className="mt-4 text-base leading-relaxed text-steel-400">
               We built Math Concepts as a single, focused studio — one place for the
               calculators people reach for every day, and one place to actually understand
@@ -69,7 +68,7 @@ export default function AboutPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-crimson-400">
               What we stand for
             </p>
-            <h2 className="mt-3 font-serif text-3xl text-cloud-100">
+            <h2 className="mt-3 font-semibold text-3xl text-cloud-100">
               Principles behind every screen
             </h2>
           </Reveal>
@@ -82,7 +81,7 @@ export default function AboutPage() {
                     <Icon name={value.icon} className="h-5 w-5" />
                   </span>
                   <div>
-                    <h3 className="font-serif text-lg text-cloud-100">{value.title}</h3>
+                    <h3 className="font-semibold text-lg text-cloud-100">{value.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-steel-400">
                       {value.body}
                     </p>
@@ -97,7 +96,7 @@ export default function AboutPage() {
       <section className="py-20">
         <Container>
           <Reveal className="flex flex-col items-center gap-6 rounded-3xl card-surface px-8 py-14 text-center">
-            <h2 className="font-serif text-2xl text-cloud-100 sm:text-3xl">
+            <h2 className="font-semibold text-2xl text-cloud-100 sm:text-3xl">
               Have a question, or a calculator you&apos;d like to see?
             </h2>
             <p className="max-w-md text-sm leading-relaxed text-steel-400">
